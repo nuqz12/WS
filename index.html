@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>รักพี่วุ้นเส้นนะครับ</title>
+
+  <!-- ฟอนต์น่ารัก -->
+  <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Itim', cursive;
+    }
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #d1c8b8; /* สีครีม */
+    }
+    .screen {
+      text-align: center;
+      width: 100%;
+      max-width: 380px;
+      padding: 20px;
+    }
+    img, video {
+      max-width: 260px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+    }
+    .text {
+      margin: 16px 0;
+      font-size: 24px;
+    }
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 26px;
+      border-radius: 14px;
+      border: none;
+      background: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      border-radius: 12px;
+      border: 3px solid #ffffff;
+      outline: none;
+      text-align: center;
+    }
+    .error {
+      border-color: red !important;
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="screen" id="screen">
+  <!-- 🔽 หน้าแรกใช้คลิป -->
+  <video src="img_st.mp4"
+         autoplay
+         loop
+         muted
+         playsinline>
+  </video>
+
+  <div class="text">ช่วยผมด้วยครับ</div>
+  <div class="buttons">
+    <button onclick="startGame()">ต้องช่วยอยู่แล้วค่ะ</button>
+    <button onclick="noHelp()">ไม่ช่วยค่ะ</button>
+  </div>
+</div>
+
+<script>
+  let step = 0;
+
+  const questions = [
+    { q: 'คำถาม 1: 1 + 1 = ?', a: '2' },
+    { q: 'คำถาม 2: A-level คณิต1 ข้อนี้ตอบอะไรครับ?', a: '1', img: 'img_q2.png' },
+    { q: 'คำถาม 3: วันเกิดของผมคือวันอะไรครับ?', a: '12 ตุลาคม 2551' },
+    { q: 'คำถาม 4: วันเกิดของพี่คือวันอะไรครับ?', a: '1 พฤษภาคม 2550' },
+    { q: 'คำถาม 5: เครื่องดื่มที่พี่ชอบคืออะไร?', a: 'ชาเขียว' }
+  ];
+
+  function startGame() {
+    step = 0;
+    showQuestion();
+  }
+
+  function noHelp() {
+    document.body.style.background = 'black';
+    document.getElementById('screen').innerHTML = '';
+  }
+
+  function showQuestion() {
+    const screen = document.getElementById('screen');
+    let imgHtml = '';
+
+    if (questions[step].img) {
+  imgHtml = `<img src="${questions[step].img}" 
+                  alt="รูปคำถาม"
+                  style="max-width: 100%; margin-bottom: 16px;" />`;
+}
+
+
+    screen.innerHTML = `
+      ${imgHtml}
+      <div class="text">${questions[step].q}</div>
+      <input id="answer" placeholder="ตอบตรงนี้ครับ" />
+      <div class="buttons">
+        <button onclick="checkAnswer()">ตอบเลยย</button>
+      </div>
+    `;
+  }
+
+  function checkAnswer() {
+    const input = document.getElementById('answer');
+    if (input.value.trim() === questions[step].a) {
+      step++;
+      if (step < questions.length) {
+        showQuestion();
+      } else {
+        showSuccess();
+      }
+    } else {
+      input.classList.add('error');
+      setTimeout(() => input.classList.remove('error'), 300);
+    }
+  }
+
+  function showSuccess() {
+    const screen = document.getElementById('screen');
+    screen.innerHTML = `
+      <img src="img_tk.png" alt="ขอบคุณ" />
+      <div class="text">ขอบคุณพี่ที่มาช่วยผมนะครับ</div>
+    `;
+  }
+</script>
+
+</body>
+</html>
